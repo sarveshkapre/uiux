@@ -33,7 +33,7 @@ test('The new gallery opens before both deep links and includes the public sourc
   const page = readFileSync('out/uiux/index.html', 'utf8');
   const first = page.indexOf('aria-label="Interactive widgets"');
   assert.ok(first > 0 && first < page.indexOf('id="theme-toggle"') && first < page.indexOf('id="music-player"'));
-  for (const label of ['Smart navigation', 'Shared', 'Cloud storage', 'Photo pages', 'Add fourth photo',
+  for (const label of ['Replay all widgets', 'Gallery speed', 'Smart navigation', 'Shared', 'Cloud storage', 'Photo pages', 'Add fourth photo',
     'Weekly revenue', 'Play audio note', 'Mug temperature', 'Start countdown', 'After hours room preview',
     'June 2025', 'Control center demo', 'Live heart rate preview', 'Resume upload demo', 'Next postcard',
     'Active users period', 'Advance flight to Porto', 'Font size', 'Weekly focus', 'Shoot a three', 'Say hello',

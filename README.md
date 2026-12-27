@@ -4,6 +4,10 @@
 
 A collection of 21 small interactive controls, a reversible day-to-night switch, and six studies of layout and spacing. Built with React, CSS, SVG, Canvas and Web Audio. The static demo runs entirely in the browser.
 
+Choose **Replay** to watch the controls in sequence. Set the speed to 1×, 0.5× or 0.25× to inspect the transitions. Interacting with a widget interrupts the sequence. The replay is silent. Press Play on the audio note to hear the melody.
+
+The [motion model](app/uiux/gallery/physics.js) uses lightly damped springs with separate settings for the selector, dial, charts and meter. The map and plane follow a clock. The timing is an approximation from a quarter-speed visual review.
+
 ## Run locally
 
 Use Node.js 22 or 24 and npm.

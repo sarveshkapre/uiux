@@ -1,16 +1,20 @@
-// Screen coordinates along the turns of Oak Avenue.
-const turns = [[-8, 153], [94, 153], [94, 102], [196, 102], [196, 22]];
-export const road = 'M' + turns.map(p => p.join(' ')).join('L');
-export function vehicle(distance) {
-  for (let i = 1; i < turns.length; i++) {
-    const [x,y] = turns[i - 1], [endX,endY] = turns[i];
-    const length = Math.abs(endX - x) + Math.abs(endY - y);
-    if (distance < length || i === turns.length - 1) {
-      const step = Math.max(0, Math.min(length, distance));
-      return [x + step * Math.sign(endX - x), y + step * Math.sign(endY - y), x === endX ? 0 : 90];
-    }
-    distance -= length;
-  }
+import { clamp } from './physics.js';
+
+const radius = 46;
+const arc = Math.PI * radius / 2;
+export const road = 'M0 420V0A46 46 0 0 1 46 -46H190A46 46 0 0 0 236 -92V-500';
+
+// Move the camera behind the vehicle. The heading follows the tangent, so the
+// arrow leads into the bend and the street grid catches up after the turn.
+export function vehicle(t) {
+  const distance = -82 + 460 * clamp(t);
+  const a = clamp(distance / arc) * Math.PI / 2;
+  const b = clamp((distance - arc - 144) / arc) * Math.PI / 2;
+  const x = radius * (1 - Math.cos(a) + Math.sin(b)) + clamp(distance - arc, 0, 144);
+  const y = -Math.min(0, distance) - radius * (Math.sin(a) + 1 - Math.cos(b)) - Math.max(0, distance - 2 * arc - 144);
+  const turn = clamp((t - .31) / .36);
+  const heading = (a - b) * 180 / Math.PI;
+  return { x, y, heading, rotation:-90 * turn * turn * (3 - 2 * turn), traveled:420 + distance };
 }
 
 export const destinations = ['Porto', 'Courtyard', 'Citrus', 'Amalfi', 'Blossoms', 'Hoops', 'Alpine lake', 'Tulips'];
