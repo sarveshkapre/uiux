@@ -72,6 +72,7 @@ function Collection({ glass, cues, children }) {
       {glass && <nav aria-label="Interaction studies">
         <a className="lk-link" href="#phone" onClick={stop}>Phone</a>
         <a href="#widgets" onClick={stop}>Widgets</a>
+        <a href="#math" onClick={stop}>Math</a>
         <a href="#theme-toggle" onClick={stop}>Theme toggle</a>
         <a href="#music-player" onClick={stop}>Music player</a>
         <a href="https://github.com/sarveshkapre/uiux">GitHub <span aria-hidden="true">↗</span></a>

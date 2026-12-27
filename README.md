@@ -1,8 +1,8 @@
 # UI/UX
 
-[Try the gallery](https://sarveshkapre.com/uiux/) · [Eclipse switch](https://sarveshkapre.com/uiux/#theme-toggle) · [Music player](https://sarveshkapre.com/uiux/#music-player)
+[Try the gallery](https://sarveshkapre.com/uiux/) · [UI math](https://sarveshkapre.com/uiux/#math) · [Eclipse switch](https://sarveshkapre.com/uiux/#theme-toggle) · [Music player](https://sarveshkapre.com/uiux/#music-player)
 
-A collection of glass controls, a miniature phone, 21 interactive widgets, a reversible day-to-night switch, and six studies of layout and spacing. Built with React, CSS, SVG, Canvas and Web Audio. The static demo runs entirely in the browser.
+A collection of glass controls, a miniature phone, 21 interactive widgets, a reversible day-to-night switch, five math experiments and six studies of layout and spacing. Built with React, CSS, SVG, Canvas and Web Audio. The static demo runs entirely in the browser.
 
 Choose **Replay** next to either collection to watch the controls in sequence. Set the speed to 1×, 0.5× or 0.25× to inspect the transitions. Interacting with a widget interrupts the sequence. The replay is silent. Press Play in the phone’s music player or on the audio note to hear a synthesized loop.
 
@@ -32,6 +32,7 @@ Open [localhost:3000](http://localhost:3000/). Run `npm run build` followed by `
 | [Studio](app/uiux/gallery/Studio.jsx) | Compare revenue, scrub a six-second melody, drag the mug dial, pause the timer and open the room. |
 | [Controls](app/uiux/gallery/Controls.jsx) | Change the date, move the sliders, toggle a heartbeat and replay an upload. |
 | [Play](app/uiux/gallery/Play.jsx) | Switch chart periods, advance a flight, format a text sample, inspect daily focus, shoot a three and make eye contact. |
+| [UI math](app/uiux/math/MathLab.jsx) | Vary the switch inset, compose padding, scale type, scrub a spring and move a lens. See the [calculations](app/uiux/math/model.js). |
 | [Theme](app/uiux/ThemeStudy.js) | Run the [eclipse](app/uiux/eclipse.js) at quarter speed. Tap again in mid-transition to reverse it. |
 | [Music](app/uiux/Studies.js) | Try safe areas, a resizable player, a 4 px grid, spacing scales, space tokens and a 24-column grid. |
 
@@ -49,7 +50,13 @@ Try it on the [Revenue widget](app/uiux/gallery/Studio.jsx). How much did revenu
 2. Change only the `gap` on `.g-revenue > .g-line:last-child` in [gallery.css](app/uiux/gallery/gallery.css). Compare both captures at the same width. Blur just the text for a moment. Can you still see two distinct pairs below the chart?
 3. Restore the text. Can you spot **+24%** and verify it against **May $3,250** and **Jun $4,030**? Repeat at a narrow width. Watch for a month wrapping away from its amount.
 
-## Measure the gap once
+## The mathematics behind UI/UX
+
+[Geometry](https://sarveshkapre.com/uiux/#math-geometry) · [Spacing](https://sarveshkapre.com/uiux/#math-spacing) · [Typography](https://sarveshkapre.com/uiux/#math-typography) · [Springs](https://sarveshkapre.com/uiux/#math-springs) · [Glass](https://sarveshkapre.com/uiux/#math-glass)
+
+Try doubling the natural period of the spring with damping held fixed. The time to the first peak doubles and the overshoot stays the same. Use the timeline to inspect the motion even with reduced motion enabled. The lens uses a scaled crop and blur over the existing Alpine photo.
+
+### Measure the gap once
 
 In the invoice dashboard by `@design_josim`, two adjacent panels each contribute 20 px of padding at the shared edge (0:28). That already puts 40 px between their contents. Adding another 40 px of grid gap would double it. When the panels stack, check which padding still applies.
 

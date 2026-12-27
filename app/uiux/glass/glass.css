@@ -324,10 +324,14 @@
   .lk-device { scroll-margin-top:20px }
   .lk-controls { gap:24px }
   .lk-layout .lk-field input { font-size:16px }
-  .ux #glass nav { width:100%; gap:0; justify-content:space-between }
-  .ux #glass nav a { font-size:clamp(11px,3.15vw,13px); min-height:36px; display:inline-flex; align-items:center }
+  .ux #glass nav { width:100%; gap:0 12px; justify-content:space-between }
+  .ux #glass nav a { font-size:.875rem; min-height:44px; min-width:44px; display:inline-flex; align-items:center }
   .ux #glass nav a span { margin-left:2px }
 }
 @media(min-width:841px) { .ux #glass .lk-link { display:none } }
-@media(max-width:380px) { .ux #glass nav a span { display:none } }
+@media(max-width:500px) {
+  .ux #glass nav { display:grid; grid-template-columns:1.12fr 1.05fr .8fr; gap:0 8px }
+  .ux #glass nav a { justify-content:flex-start }
+  .ux #glass nav a span { display:none }
+}
 @media(prefers-reduced-motion:reduce) { .lk-spinner { background:currentColor; mask-image:none; width:9px; height:9px } }
