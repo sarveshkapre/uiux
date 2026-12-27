@@ -1,4 +1,5 @@
 'use client';
+import { loop } from './loop';
 import {useEffect,useState,useRef} from 'react';
 const scenes=[
  ['Apple','Safe area','Move across the dock to shift the spotlight. The home indicator stays clear of the controls.','Human Interface Guidelines','developer.apple.com/design/human-interface-guidelines/'],
@@ -65,20 +66,6 @@ const covers=['Ember','Tidal','Jade'];
 const cover=i=>({backgroundImage:'url(/uiux/'+covers[i].toLowerCase()+'.webp)'});
 const tracks=[['Parallel Lines','Nova Club','3:42'],['Ultraviolet','Studio North','4:16'],['Soft Focus','Arlo Lane','2:57']];
 const times=[0,3100,6200,9200,12200,15100];
-function loop(n){
- const ac=new AudioContext(),rate=ac.sampleRate,beat=[.44,.36,.52][n];
- const buffer=ac.createBuffer(1,Math.round(rate*beat*16),rate),data=buffer.getChannelData(0);
- for(let k=0;k<16;k++){
-  const hz=[220,196,165][n]*2**([0,7,12,16,2,9,14,19,-3,4,9,12,-5,2,7,14][k]/12);
-  for(let i=0;i<rate*beat*4;i++){
-   const s=i/rate,p=2*Math.PI*hz*s;
-   data[(Math.round(k*rate*beat)+i)%data.length]+=.1*Math.min(s*80,1)*Math.exp(-4*s)*(Math.sin(p)+.22*Math.sin(p*2.003)+(k%4?0:Math.sin(p/2)));
-  }
- }
- const source=ac.createBufferSource();source.buffer=buffer;source.loop=true;source.connect(ac.destination);source.start();
- return ac;
-}
-
 export default function Studies(){
  const [index,setIndex]=useState(0),[time,tick]=useState(null);
  const [choice,pick]=useState(null),[width,resize]=useState(59);

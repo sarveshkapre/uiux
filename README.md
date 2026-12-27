@@ -2,9 +2,11 @@
 
 [Try the gallery](https://sarveshkapre.com/uiux/) · [Eclipse switch](https://sarveshkapre.com/uiux/#theme-toggle) · [Music player](https://sarveshkapre.com/uiux/#music-player)
 
-A collection of 21 small interactive controls, a reversible day-to-night switch, and six studies of layout and spacing. Built with React, CSS, SVG, Canvas and Web Audio. The static demo runs entirely in the browser.
+A collection of glass controls, a miniature phone, 21 interactive widgets, a reversible day-to-night switch, and six studies of layout and spacing. Built with React, CSS, SVG, Canvas and Web Audio. The static demo runs entirely in the browser.
 
-Choose **Replay** to watch the controls in sequence. Set the speed to 1×, 0.5× or 0.25× to inspect the transitions. Interacting with a widget interrupts the sequence. The replay is silent. Press Play on the audio note to hear the melody.
+Choose **Replay** next to either collection to watch the controls in sequence. Set the speed to 1×, 0.5× or 0.25× to inspect the transitions. Interacting with a widget interrupts the sequence. The replay is silent. Press Play in the phone’s music player or on the audio note to hear a synthesized loop.
+
+Tap the phone’s black pill to expand the player, or use the action button to cycle through ringer, flashlight and focus previews. Try searching for “waves”, “snow” or “flowers” in the beach toolbar. Escape restores the selected icon. The share sheet, publish button, sample code, email and quick settings only change local demo state. No messages are sent, hardware accessed or settings saved.
 
 The [motion model](app/uiux/gallery/physics.js) uses lightly damped springs with separate settings for the selector, dial, charts and meter. The map and plane follow a clock. The timing is an approximation from a quarter-speed visual review.
 
@@ -23,6 +25,9 @@ Open [localhost:3000](http://localhost:3000/). Run `npm run build` followed by `
 
 | File | What to try |
 | --- | --- |
+| [Glass](app/uiux/glass/Glass.jsx) | Adjust tint, step the quantity and tap the notification badge |
+| [Album](app/uiux/glass/Album.jsx) | Swipe the photos, open a question or transform the dock into search |
+| [Phone](app/uiux/glass/Phone.jsx) | Expand the player, set a timer and try the app sheets |
 | [Travel](app/uiux/gallery/Travel.jsx) | Step through a route, switch storage views, watch the meter, page through photos, add a fourth photo and flip postcards. |
 | [Studio](app/uiux/gallery/Studio.jsx) | Compare revenue, scrub a six-second melody, drag the mug dial, pause the timer and open the room. |
 | [Controls](app/uiux/gallery/Controls.jsx) | Change the date, move the sliders, toggle a heartbeat and replay an upload. |
@@ -59,6 +64,12 @@ The tray provides a sizing container. The full [gallery](app/uiux/gallery/Galler
 
 ## Design references and license
 
-These are independent implementations inspired by [Damini Maurya’s motion studies](https://x.com/UxDamini_/status/2136863080235868256), [Matteo’s theme toggle](https://x.com/bestdesignsonx/status/2135163406701547539) and [Max’s design systems video](https://x.com/maxinspo/status/2136754550472056863). The reference videos and third-party code are not bundled. The gallery uses generated artwork, fictional portraits and original synthesized music.
+These are independent implementations inspired by [Nero’s glass demo](https://x.com/neropursue/status/2136770507726872718), [Damini Maurya’s motion studies](https://x.com/UxDamini_/status/2136863080235868256), [Matteo’s theme toggle](https://x.com/bestdesignsonx/status/2135163406701547539) and [Max’s design systems video](https://x.com/maxinspo/status/2136754550472056863). The reference videos and third-party code are not bundled. The gallery uses generated artwork, fictional portraits and original synthesized music.
+
+The three glass gallery photographs are [CC0](https://creativecommons.org/publicdomain/zero/1.0/) via Wikimedia Commons. They are separate from the code license.
+
+- [Bougainvillea by Gkm563](https://commons.wikimedia.org/wiki/File:Bright_magenta_Bougainvillea_flowers_against_cloudy_blue_sky.jpg)
+- [Gornergrat by Samuel Zeller](https://commons.wikimedia.org/wiki/File:Gornergrat_ridge_under_patchy_clouds_%28Unsplash%29.jpg)
+- [Palm Coast by Lance Asper](https://commons.wikimedia.org/wiki/File:Ocean_waves_drone_view_of_Palm_Coast_beach.jpg)
 
 The source is available under the [MIT license](LICENSE). The bundled Inter typeface is distributed under its [SIL Open Font License](public/fonts/Inter-OFL.txt).

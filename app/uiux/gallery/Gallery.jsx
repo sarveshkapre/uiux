@@ -10,7 +10,18 @@ import { Glyph, down } from './Parts';
 import { Playback } from './motion';
 import { cues } from './physics';
 
+import Glass from '../glass/Glass';
+import { sequence } from '../glass/model';
+
 export default function Gallery() {
+  return <>
+    <Collection glass cues={sequence}><Glass /></Collection>
+    <p className="ux-credit gallery-credit">Inspired by <a href="https://x.com/neropursue/status/2136770507726872718">Nero’s glass interactions</a></p>
+    <Collection cues={cues}><Columns /></Collection>
+  </>;
+}
+
+function Collection({ glass, cues, children }) {
   const [rate, setRate] = useState(1);
   const [session, setSession] = useState(0);
   const [playing, setPlaying] = useState(false);
@@ -44,29 +55,31 @@ export default function Gallery() {
   function stop() { if (playing) setPlaying(false); }
 
   return <>
-    <header className="ux-intro">
-      <h1>UI/UX</h1>
+    <header className="ux-intro" id={glass ? 'glass' : 'widgets'}>
+      {glass ? <h1>UI/UX</h1> : <h2>Widgets</h2>}
       <div className="g-playback">
-        <button onClick={replay} aria-label={playing ? 'Stop gallery replay' : 'Replay all widgets'}>
+        <button onClick={replay} aria-label={playing ? (glass ? 'Stop glass replay' : 'Stop gallery replay') : (glass ? 'Replay glass controls' : 'Replay all widgets')}>
           <Glyph fill="currentColor" d={playing ? 'M5 5h14v14H5z' : 'M6 4L20 12L6 20Z'} />
           {playing ? 'Stop' : 'Replay'}
         </button>
         <label>{rate}× <Glyph d={down}/>
-          <select aria-label="Gallery speed" value={rate} onChange={e => setRate(+e.target.value)}>
+          <select aria-label={glass ? 'Glass speed' : 'Gallery speed'} value={rate} onChange={e => setRate(+e.target.value)}>
             {[1,.5,.25].map(n => <option key={n} value={n}>{n}×</option>)}
           </select>
         </label>
       </div>
-      <nav aria-label="Interaction studies">
+      {glass && <nav aria-label="Interaction studies">
+        <a className="lk-link" href="#phone" onClick={stop}>Phone</a>
+        <a href="#widgets" onClick={stop}>Widgets</a>
         <a href="#theme-toggle" onClick={stop}>Theme toggle</a>
         <a href="#music-player" onClick={stop}>Music player</a>
         <a href="https://github.com/sarveshkapre/uiux">GitHub <span aria-hidden="true">↗</span></a>
-      </nav>
+      </nav>}
     </header>
     <Playback.Provider value={{bus, rate, playing}}>
-      <section key={session} aria-label="Interactive widgets" className="gallery" style={{'--duration':1/rate}}
+      <section key={session} aria-label={glass ? 'Glass controls' : 'Interactive widgets'} className={glass ? 'glass-kit' : 'gallery'} style={{'--duration':1/rate}}
         onPointerDownCapture={stop} onKeyDownCapture={stop} onClickCapture={stop}>
-        <Columns />
+        {children}
       </section>
     </Playback.Provider>
   </>;
