@@ -36,6 +36,7 @@ function Collection({ glass, cues, children }) {
       last = now;
       while (position.index < cues.length && cues[position.index][0] <= position.time) {
         const [,name,detail] = cues[position.index++];
+        if (name === 'reset') { setSession(n => n + 1); continue; }
         if (name === 'end') { setPlaying(false); return; }
         bus.dispatchEvent(new CustomEvent(name, {detail}));
       }

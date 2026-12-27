@@ -58,3 +58,33 @@ test('Search has a focus target when the dock opens and a return target on Escap
     assert.ok(ref && src.includes(ref+'.current.focus('),label);
   }
 });
+
+test('The original cue order separates movement from typing and lets the dock travel across Trips',()=>{
+  const cues=name=>sequence.filter(c=>c[1]===name);
+  assert.deepEqual(cues('dock').map(c=>c[2]),[1,3]);
+  assert.ok(cues('type')[0][0]-cues('search')[0][0]>=240);
+  assert.ok(cues('field').every(([time],i)=>time>cues('highlight')[i][0]&&time<cues('blur')[i][0]));
+  assert.equal(cues('count').filter(([ms])=>ms<7000).at(-1)[2],3);
+  assert.ok(cues('photo').at(-2)[0]>27000);
+  assert.deepEqual(cues('action').map(c=>c[2]),[0,1,2]);
+  assert.ok(cues('retract')[0][0]>cues('action').at(-1)[0]);
+  assert.equal(sequence.at(-2)[1],'reset');
+  assert.equal(sequence.at(-1)[0],35700);
+});
+
+test('The edge trails the tab in transit and rejoins it after a reversal at both refresh rates',()=>{
+  for(const hz of [60,120]){
+    let lens=[1,0],rim=[1,0];
+    for(let i=0;i<hz*.1;i++){
+      lens=stepSpring(lens,3,1/hz,springs.lens);
+      rim=stepSpring(rim,3,1/hz,springs.rim);
+    }
+    assert.ok(lens[0]-rim[0]>.18 && lens[1]>0);
+    assert.ok(stepSpring(lens,0,.001,springs.lens)[0]>lens[0]);
+    for(let i=0;i<hz*1.5;i++){
+      lens=stepSpring(lens,0,1/hz,springs.lens);
+      rim=stepSpring(rim,0,1/hz,springs.rim);
+    }
+    assert.ok(Math.max(Math.abs(lens[0]),Math.abs(rim[0]))<.0001);
+  }
+});

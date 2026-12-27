@@ -42,11 +42,11 @@ function Publish() {
   useCue('publish',publish);
   useEffect(()=>{
     if(!state) return;
-    const id = setTimeout(()=>show(state===1?2:0), (state===1?1250:1600)/rate);
+    const id = setTimeout(()=>show(state===1?2:0), (state===1?940:1600)/rate);
     return ()=>clearTimeout(id);
   },[state,rate]);
   return <button className="lk-pill lk-blue" aria-label={['Publish preview','Publishing preview','Preview complete'][state]}
-    aria-live="polite" disabled={state!==0} onClick={publish}>
+    aria-live="polite" data-stage={state} disabled={state!==0} onClick={publish}>
     {!state?'Publish':state===1?<i className="lk-spinner"/>:<Glyph className="lk-pop" d={check}/>}
   </button>;
 }
@@ -54,8 +54,11 @@ function Actions({start}) {
   const [count,setCount] = useState(3), [badge,notify] = useState(3), [on,setOn] = useState(true);
   const [page,select] = useState(3);
   const selected = useSpring(page,'control'), knob = useSpring(+on,'control');
+  const edge = useSpring(page,'lens'), tail = useSpring(+on,'rim');
+  const [direction,roll]=useState(0);
+  function change(n){ roll(n<count?-1:1);setCount(n); }
 
-  useCue('count',setCount);
+  useCue('count',change);
   useCue('badge',notify);
   useCue('switch',setOn);
   useCue('number',select);
@@ -65,20 +68,21 @@ function Actions({start}) {
       <Publish/>
     </div>
     <div className="lk-row">
-      <div className="lk-step lk-surface">
-        <button aria-label="Decrease quantity" disabled={!count} onClick={()=>setCount(count-1)}>−</button>
-        <output key={count} className="lk-pop" aria-label="Quantity">{count}</output>
-        <button aria-label="Increase quantity" disabled={count===99} onClick={()=>setCount(count+1)}>+</button>
+      <div className="lk-step lk-surface" data-change={direction===0?undefined:direction===1?'up':'down'}>
+        <button aria-label="Decrease quantity" disabled={!count} onClick={()=>change(count-1)}>−</button>
+        <output key={count} style={{"--direction":direction}} aria-label="Quantity">{count}</output>
+        <button aria-label="Increase quantity" disabled={count===99} onClick={()=>change(count+1)}>+</button>
       </div>
       <button className="lk-bell lk-surface" onClick={()=>notify(badge?0:4)} aria-label={badge?'Clear '+badge+' notifications':'Restore notifications'}>
         <Glyph d={bell} key={'b'+badge}/>{badge>0&&<b key={badge} className="lk-pop">{badge}</b>}
       </button>
-      <button role="switch" aria-label="Notifications preview" className="lk-switch" aria-checked={on} onClick={()=>setOn(!on)}>
-        <span style={{'--knob':knob}}/>
+      <button role="switch" aria-label="Notifications preview" className="lk-switch" aria-checked={on}
+        style={{'--knob':knob,'--squish':Math.abs(knob-tail)}} onClick={()=>setOn(!on)}>
+        <span/>
       </button>
     </div>
     <div className="lk-pages" role="group" aria-label="Glass pagination">
-      <i className="lk-surface" style={{transform:'translateX('+selected*100+'%)'}}/>
+      <i className="lk-surface" style={{transform:'translateX('+selected*100+'%) scaleX('+(1+Math.min(.38,Math.abs(edge-selected)))+')'}}/>
       <button aria-label="Back one page" onClick={()=>select(wrap(page-2,6)+1)}><Glyph d="M15 7l-5 5 5 5"/></button>
       {[1,2,3,4,5,6].map(n=><button key={n} aria-current={n===page?'page':undefined} onClick={()=>select(n)}>{n}</button>)}
       <button aria-label="Forward one page" onClick={()=>select(page%6+1)}><Glyph d="M9 7l5 5-5 5"/></button>

@@ -1,6 +1,7 @@
 // Closed form of a damped spring. Re-target without dropping the existing velocity.
 export const springs = {
   control: [2*Math.PI/.35, .80], slide: [2*Math.PI/.45, .86], island: [2*Math.PI/.55, .76],
+  lens: [2*Math.PI/.44, .82], rim: [2*Math.PI/.57, .77], callout: [16, .72],
   tab: [24, .69], gauge: [12, .82], dial: [10, .81], chart: [14, .78], lift: [21, .55]
 };
 

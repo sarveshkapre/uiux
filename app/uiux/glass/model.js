@@ -1,17 +1,22 @@
 // Elapsed time in ms. Only the controls change, never the user's focus.
 export const sequence = [
-  [0,'timer'],[350,'wifi',1],[680,'question',1],[900,'tint',64],[1250,'switch',false],
-  [1580,'member',3],[2000,'levels',[82,34]],[2500,'question',0],[2900,'wifi',1],
-  [3300,'switch',true],[3750,'tint',30],[4300,'levels',[56,68]],[4800,'member',-1],
-  [5400,'wifi',0],[6000,'wifi',0],[6600,'wifi',3],[7200,'remember'],[8400,'member',0],
-  [8750,'count',4],[9000,'badge',0],[9200,'switch',false],[9500,'member',-1],[9700,'publish'],
-  [10000,'count',5],[10300,'badge',4],[10500,'switch',true],[10600,'number',4],
-  [11100,'number',6],[11400,'badge',3],[11600,'switch',false],[11800,'number',5],
-  [12700,'island','open'],[14600,'island','next'],[15600,'island','close'],
-  [16000,'island','timer'],[19900,'action',0],[21100,'action',1],[22300,'action',2],
-  [23700,'action',3],[25200,'field'],[26500,'photo',1],[27800,'photo',2],
-  [29600,'dock',1],[30200,'dock',2],[30900,'dock',3],[31600,'search'],
-  [35600,'end']
+  [0,'timer'],[420,'wifi',1],[470,'badge',0],[540,'switch',false],[620,'question',1],
+  [1130,'member',0],[1270,'count',4],[1490,'member',1],[1690,'wifi',1],[1710,'badge',4],
+  [1820,'highlight'],[1850,'member',2],[1890,'switch',true],[1990,'field'],[2100,'levels',[82,68]],
+  [2250,'member',3],[2270,'question',0],[2440,'count',5],[2530,'member',4],[2830,'badge',3],
+  [3010,'wifi',3],[3130,'member',-1],[3280,'levels',[82,48]],[3410,'switch',false],
+  [3550,'blur'],[3590,'count',4],[4060,'levels',[82,26]],[4210,'count',3],
+  [4380,'wifi',2],[4560,'switch',true],[4620,'remember'],[4780,'wifi',0],[4900,'tint',71],
+  [5220,'photo',1],[5350,'tint',47],[5470,'wifi',0],[5540,'wifi',2],[5770,'tint',30],
+  [6140,'levels',[56,68]],[6310,'wifi',3],[6400,'remember'],[6700,'photo',0],
+  [8420,'badge',0],[8580,'switch',false],[8960,'count',4],[9700,'count',5],[9790,'switch',true],
+  [10080,'badge',4],[10260,'number',4],[10300,'publish'],[11070,'number',6],[11100,'switch',false],
+  [11230,'badge',3],[11820,'number',5],
+  [13980,'island','open'],[15080,'island','next'],[15760,'island','close'],
+  [16170,'island','timer'],[20200,'action',0],[21460,'action',1],[22720,'action',2],
+  [23880,'retract'],[26330,'highlight'],[26640,'field'],[27200,'photo',1],[28080,'photo',2],
+  [29000,'blur'],[30150,'dock',1],[30970,'dock',3],[31740,'search'],[32000,'type'],
+  [34100,'reset'],[35700,'end']
 ];
 
 export const images = [

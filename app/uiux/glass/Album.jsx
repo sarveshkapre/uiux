@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import Shore from './Shore';
 import { flushSync } from 'react-dom';
 import { Glyph, down } from '../gallery/Parts';
 import { useCue, useSpring, useInterval, usePlayback } from '../gallery/motion';
@@ -8,28 +9,48 @@ export function Landscape({index}) {
   return <span aria-hidden="true" className={'lk-scene lk-'+images[index][0]}/>;
 }
 
-function useTyped(initial,example) {
+function useTyped(initial,example,delay=0,speed=86) {
   const [value,set]=useState(initial);
   const [writing,start]=useState(false);
   const {rate,playing}=usePlayback();
-  useInterval(()=>set(v=>example.slice(0,v.length+1)),playing&&writing&&value!==example?86/rate:null);
+  useInterval(()=>set(v=>example.slice(0,v.length+1)),playing&&writing&&value!==example?(value.length?speed:delay+speed)/rate:null);
   useEffect(()=>{ if(!playing)start(false); },[playing]);
-  return [value,v=>{start(false);set(v)},()=>{set('');start(true)},writing&&value!==example];
+  return [value,v=>{start(false);set(v)},()=>{set('');start(true)}];
 }
 
+function Cursor({text}){
+  return <span className="lk-caret" aria-hidden="true">{text}</span>;
+}
 function Field(){
-  const [text,update,preview,typing]=useTyped('hi@lumen.app','hi@lumen.app');
+  const [selected,highlight]=useState(false);
+  const {playing}=usePlayback();
+  useCue('highlight',()=>highlight(true));
+  useCue('blur',()=>highlight(false));
+  const [text,update,preview]=useTyped('hi@lumen.app','hi@lumen.app',103);
   useCue('field',preview);
-  return <label className="lk-field lk-surface" data-typing={typing}>
+  return <label className="lk-field lk-surface" data-typing={playing&&selected}>
+    {playing&&selected&&<Cursor text={text}/>}
     <span>Email</span>
-    <input type="text" autoComplete="off" spellCheck="false" placeholder="you@example.com"
+    <input type="text" autoComplete="off" spellCheck="false" placeholder={playing?'':'you@example.com'}
       value={text} onChange={e=>update(e.target.value)}/>
   </label>;
 }
 
 export function Photos({mini=false}) {
   const [index,set]=useState(0), touch=useRef(null);
-  const position=useSpring(index,'slide');
+  const [drag,pull]=useState(0);
+  const position=useSpring(index+drag,'slide');
+  function start(e){
+    if(!e.isPrimary || e.button!==0)return;
+    touch.current={x:e.clientX,width:e.currentTarget.clientWidth,id:e.pointerId};
+    e.currentTarget.setPointerCapture(e.pointerId);
+  }
+  function finish(e){
+    if(touch.current?.id!==e.pointerId)return;
+    const dx=e.clientX-touch.current.x;
+    if(e.type==='pointerup' && Math.abs(dx)>28)move(dx<0?1:-1);
+    touch.current=null;pull(0);
+  }
   const current=wrap(index,3);
   useCue(mini?'phonePhoto':'photo',set);
   function move(n){set(i=>i+n)}
@@ -37,17 +58,14 @@ export function Photos({mini=false}) {
     onKeyDown={e=>{
       if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();move(e.key==='ArrowRight'?1:-1)}
     }}>
-    <div className="lk-window" onTouchStart={e=>touch.current=e.touches[0]}
-      onTouchEnd={e=>{
-        if(!touch.current)return;
-        const dx=e.changedTouches[0].clientX-touch.current.clientX, dy=e.changedTouches[0].clientY-touch.current.clientY;
-        if(Math.abs(dx)>Math.max(28,Math.abs(dy)))move(dx<0?1:-1);
-        touch.current=null;
-      }}>
-      <div role="img" aria-label={images[current][1]} aria-live="polite">
+    <div className="lk-window">
+      <div role="img" onPointerDown={start} onPointerUp={finish} onPointerCancel={finish}
+        onLostPointerCapture={finish} onPointerMove={e=>{
+          if(touch.current?.id===e.pointerId)pull(Math.max(-1,Math.min(1,(touch.current.x-e.clientX)/touch.current.width)));
+        }} aria-label={images[current][1]} aria-live="polite">
         {images.map(([name],i)=>{
           const x=i-position-3*Math.round((i-position)/3);
-          return <span key={name} style={{transform:'translateX('+x*100+'%)'}}><Landscape index={i}/></span>;
+          return <span key={name} style={{transform:'translateX('+x*104+'%) scale('+(1-.052*Math.min(1,Math.abs(x)))+')'}}><Landscape index={i}/></span>;
         })}
       </div>
       {[-1,1].map(dir=><button key={dir} className="lk-glass" aria-label={dir===1?'Next landscape':'Previous landscape'}
@@ -79,21 +97,25 @@ const tabs = [
 ];
 function Dock(){
   const [tab,select]=useState(0), [open,expand]=useState(false), [result,show]=useState(null);
-  const [text,update,preview]=useTyped('','sunset waves');
-  const position=useSpring(tab,'control'), progress=useSpring(+open,'slide');
+  const [text,update,preview]=useTyped('','sunset waves',0,68);
+  const position=useSpring(tab,'lens'), rim=useSpring(tab,'rim'), progress=useSpring(+open,'lens');
+  const {playing}=usePlayback();
+  const stretch=Math.min(.48,Math.abs(position-rim)*1.17);
   const input=useRef(null), search=useRef(null);
   useCue('dock',select);
-  useCue('search',()=>{expand(true);preview()});
+  useCue('search',()=>expand(true));
+  useCue('type',preview);
   function close(){
     expand(false);show(null);search.current.focus({preventScroll:true});
   }
-  return <div className="lk-coast" style={{'--progress':progress,'--selection':position}} data-open={open}>
+  return <div className="lk-coast" style={{'--progress':progress,'--selection':position,'--stretch':stretch}} data-open={open}>
     <Landscape index={result!==null&&result>=0?result:2}/>
+    {(result===null||result<0||result===2)&&<Shore progress={progress} position={position} stretch={stretch}/>}
     {result!==null&&<span className="lk-result" role="status">{result<0?'Try “flowers”, “snow” or “waves”':images[result][1]}</span>}
     <div className="lk-bar lk-glass">
       <div className="lk-tabs" inert={open} aria-hidden={open}>
         <i/>{tabs.map(([label,d],i)=><button key={label} aria-pressed={tab===i} onClick={()=>select(i)}>
-          <Glyph d={d} fill={i<2?'currentColor':'none'}/>{label}
+          <Glyph d={d} fill={i<2?'currentColor':'none'}/><span>{label}</span>
         </button>)}
       </div>
       <button className="lk-back" aria-label={'Return to '+tabs[tab][0]} inert={!open} aria-hidden={!open} onClick={close}>
@@ -107,7 +129,8 @@ function Dock(){
         flushSync(()=>expand(true));
         input.current.focus({preventScroll:true});
       }}><Glyph d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0m-2 5 6 6"/></button>
-      <input ref={input} aria-label="Find a landscape" placeholder="Search" inert={!open} aria-hidden={!open} value={text} autoComplete="off"
+      {playing&&open&&<Cursor text={text}/>}
+      <input ref={input} aria-label="Find a landscape" placeholder={playing?'':'Search'} inert={!open} aria-hidden={!open} value={text} autoComplete="off"
         onChange={e=>{update(e.target.value);show(null)}} onKeyDown={e=>{
           if(e.key==='Escape')close();
           if(e.key==='Enter'){e.preventDefault();show(findPhoto(text))}

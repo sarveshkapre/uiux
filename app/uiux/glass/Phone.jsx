@@ -26,7 +26,7 @@ const apps = [
 ];
 const songs=['In Bloom','Above the Clouds','Slow Tide'];
 function Player({state,setState}){
-  const {rate,playing}=usePlayback();
+  const {playing}=usePlayback();
   const [track,select]=useState(1), [elapsed,seek]=useState(74), [sound,setSound]=useState(false);
   const audio=useRef(null);
   const expanded=state==='open', progress=useSpring(+expanded,'island');
@@ -40,13 +40,13 @@ function Player({state,setState}){
     if(sound)play(n,0);
   }
   useCue('island',name=>name==='next'?change(1):setState(name));
-  useInterval(()=>seek(s=>s>=222?0:s+1),animated?1000/(sound?1:rate):null);
+  useInterval(()=>seek(s=>s>=222?0:s+1),sound?1000:null);
   useEffect(()=>()=>{audio.current?.close()},[]);
   return <div className="lk-player" data-hidden={hidden} inert={hidden} aria-hidden={hidden} style={{'--open':progress}}>
     <button className="lk-music" aria-label={expanded?'Collapse player':'Expand player'} aria-expanded={expanded}
       onClick={()=>setState(expanded?'close':'open')}>
       <span className="lk-art" key={track}><Landscape index={track}/></span>
-      <span className="lk-song"><strong>{songs[track]}</strong><small>Northline</small></span>
+      <span className="lk-song" key={songs[track]}><strong>{songs[track]}</strong><small>Northline</small></span>
       <span className="lk-bars" data-wave={animated} aria-hidden="true">
         {[45,87,60,100,56].map((height,i)=><i key={i} style={{height:height+'%',animationDelay:-i*.17+'s'}}/>)}
       </span>
@@ -65,11 +65,12 @@ function Player({state,setState}){
     </div>
   </div>;
 }
-const prompt='Set a timer for 10s';
+const prompt='Set a timer for 10 minutes';
 export default function Phone({anchor,sheet,setSheet}){
   const [state,mode]=useState('close'), [count,tick]=useState(0), [action,setAction]=useState(-1);
   const [weather,cycle]=useState(0),[length,type]=useState(0);
-  const {rate}=usePlayback();
+  const {rate,playing}=usePlayback();
+  const extension=useSpring(+(state==='action'),'callout');
   const [label,detail,color,d]=notes[Math.max(0,action)];
   const notification=state==='action', timer=state==='timer';
   const ref=useRef(null);
@@ -79,13 +80,15 @@ export default function Phone({anchor,sheet,setSheet}){
   }
   function next(){announce((action+1)%notes.length)}
   useCue('action',announce);
+  useCue('retract',()=>mode('close'));
   useEffect(()=>{
     if(state==='open'||state==='close')return;
+    if(notification&&playing)return;
     if(timer)type(0);
-    const id=setTimeout(()=>{if(timer)tick(10);mode('close')},(timer?1960:1050)/rate);
+    const id=setTimeout(()=>{if(timer)tick(600);mode('close')},(timer?1670:1460)/rate);
     return ()=>clearTimeout(id);
-  },[state,action,rate]);
-  useInterval(()=>type(n=>n+1),timer&&length<prompt.length?64/rate:null);
+  },[state,action,rate,playing,notification,timer]);
+  useInterval(()=>type(n=>n+1),timer&&length<prompt.length?(length?39:215)/rate:null);
   useInterval(()=>{tick(n=>n-1);if(count===1&&state==='close')mode('done')},count>0?1000/rate:null);
   useEffect(()=>{
     if(!sheet)return;
@@ -100,11 +103,17 @@ export default function Phone({anchor,sheet,setSheet}){
     else setSheet(n);
   }
   const [city,temp,condition]=[['Lisbon',21,'Mostly sunny'],['Porto',18,'Clear skies'],['Faro',24,'Sunny']][weather];
-  return <div id="phone" className="lk-device" ref={anchor} style={{'--signal':color}} onKeyDown={e=>{
+  return <div id="phone" className="lk-device" ref={anchor} style={{'--signal':color,'--reach':extension}} onKeyDown={e=>{
     if(e.key==='Escape'){if(sheet)setSheet(false);else mode('close')}
   }}>
     <div className="lk-case" ref={ref}>
       <button className="lk-side" aria-label="Press side button" onClick={next} data-pressed={notification}/>
+      <div className="lk-callout" aria-hidden="true">
+        <svg key={action} className="lk-neck" viewBox="0 0 212 68" preserveAspectRatio="none">
+          <path d="M34 1H150C178 1 176 36 200 18Q212 13 212 34Q212 55 200 50C176 32 178 67 150 67H34A33 33 0 0 1 34 1Z"/>
+        </svg>
+        <span className="lk-message" key={label}><i><Glyph d={d} fill={action===2?'currentColor':'none'}/></i>{label}<small>{detail}</small></span>
+      </div>
       <div className="lk-screen">
         <div className="lk-home" inert={!!sheet} aria-hidden={!!sheet}>
           <div className="lk-status"><b>9:41</b><span><Glyph d={wifi}/><Glyph fill="currentColor" d="M2 7h17v10H2zM22 10v4"/></span></div>
@@ -122,10 +131,10 @@ export default function Phone({anchor,sheet,setSheet}){
           <div className="lk-bottom">{['Silent','Flashlight','Focus','Ringer'].map((name,i)=>
             <button key={name} aria-label={name+' preview'} title={name} onClick={()=>announce(i)}><Glyph d={notes[i][3]}/></button>)}</div>
           <Player state={state} setState={mode}/>
-          {count>0&&state==='close'&&<button className="lk-mini" aria-label="Cancel phone timer" onClick={()=>tick(0)}><span>{count}</span></button>}
-          {state!=='open'&&state!=='close'&&<button className={'lk-notice'+(timer?' lk-rainbow':'')} key={timer?'time':action}
-            aria-live="polite" onClick={()=>mode('close')}>
-            {timer?<><i/>{prompt.slice(0,length)}</>:notification?<><Glyph d={d}/>{label}</>:<><Glyph d={check}/>Timer done</>}
+          {count>0&&state==='close'&&<button className="lk-mini" aria-label="Cancel phone timer" onClick={()=>tick(0)}><span style={{'--remaining':1-count/600}}>{Math.ceil(count/60)}</span></button>}
+          {state!=='open'&&state!=='close'&&<button className={'lk-notice'+(timer?' lk-rainbow':'')} key={timer?'time':action} aria-label={timer?prompt:notification?label+' · '+detail:'Timer done'}
+            data-mode={label} aria-live="polite" onClick={()=>mode('close')}>
+            {timer?<><i/>{prompt.slice(0,length)}</>:notification?<><Glyph d={d} fill={action===2?'currentColor':'none'}/>{action===1||action===2?'On':label}</>:<><Glyph d={check}/>Timer done</>}
           </button>}
         </div>
         {sheet&&<Sheet name={sheet===true?'Get started':sheet} close={()=>setSheet(false)}/>}
@@ -133,7 +142,7 @@ export default function Phone({anchor,sheet,setSheet}){
     </div>
     <div className="lk-shortcuts">
       <button className="lk-surface lk-pill" onClick={next}>{notification?<span className="lk-pop"><Glyph d={d}/>{label}<small>{detail}</small></span>:'Action button'}</button>
-      <button className="lk-surface lk-pill" onClick={()=>{if(count){tick(0);mode('close')}else mode('timer')}}>{count?'Cancel · '+count+'s':'Set timer'}</button>
+      <button className="lk-surface lk-pill" onClick={()=>{if(count){tick(0);mode('close')}else mode('timer')}}>{count?'Cancel · '+clock(count):'Set timer'}</button>
     </div>
   </div>;
 }
