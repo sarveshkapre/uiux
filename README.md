@@ -49,6 +49,16 @@ Try it on the [Revenue widget](app/uiux/gallery/Studio.jsx). How much did revenu
 2. Change only the `gap` on `.g-revenue > .g-line:last-child` in [gallery.css](app/uiux/gallery/gallery.css). Compare both captures at the same width. Blur just the text for a moment. Can you still see two distinct pairs below the chart?
 3. Restore the text. Can you spot **+24%** and verify it against **May $3,250** and **Jun $4,030**? Repeat at a narrow width. Watch for a month wrapping away from its amount.
 
+## Measure the gap once
+
+In the invoice dashboard by `@design_josim`, two adjacent panels each contribute 20 px of padding at the shared edge (0:28). That already puts 40 px between their contents. Adding another 40 px of grid gap would double it. When the panels stack, check which padding still applies.
+
+The date range selector (0:33) shows the same idea at a smaller scale. Its 6 px outer radius and 2 px inset leave a 4 px inner radius. When the selection sits at an end, these radii let the curves share a center so the gap stays even around the bend.
+
+Try the [Notifications switch](app/uiux/glass/Glass.jsx). In [the switch styles](app/uiux/glass/glass.css), the track measures 62 × 32 px and the thumb measures 37 × 26 px. With a 3 px inset at rest, the rounded ends have radii of 16 and 13 px. The thumb travels **62 − 37 − 2 × 3 = 19 px**.
+
+Change the inset to 4 px while keeping the track size and thumb width fixed. The thumb should now be 24 px tall and travel 17 px. Keep the old travel and it will stop just 2 px from the right edge. Check both ends after the spring settles.
+
 ## Reuse a control
 
 For example, copy `app/uiux/gallery/`, `app/uiux/uiux.css`, `app/base.css` and the relevant artwork under `public/uiux/` into a Next.js project. The base stylesheet supplies the theme tokens and global resets. Adapt those rules to your app as needed.
