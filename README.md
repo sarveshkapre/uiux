@@ -37,6 +37,18 @@ Open [localhost:3000](http://localhost:3000/). Run `npm run build` followed by `
 
 The control center, navigation, room, device readings, uploads and charts use sample data. The demo never changes system settings, accesses your location, reads files or connects to a call. The audio is synthesized on the device after a click. The theme choice is stored in your browser. Motion follows the reduced-motion setting.
 
+## Compare the same dashboard state
+
+In Yasir Ahmad Noori’s dashboard video, compare the opening frame with the five-second mark. At first, the bottom edge of the balance card cuts through Income, Expenses and Saved. Tighter spacing above the figures brings all three labels inside the card.
+
+The final frame is harder to judge. A chart replaces the three amounts, and paid rent takes the place of an overdue electric bill. **Keep the same data, warnings and viewport when comparing layouts.**
+
+Try it on the [Revenue widget](app/uiux/gallery/Studio.jsx). How much did revenue grow from May to June, and which figures support that answer?
+
+1. Select **Monthly** and let the numbers settle. Capture the widget.
+2. Change only the `gap` on `.g-revenue > .g-line:last-child` in [gallery.css](app/uiux/gallery/gallery.css). Compare both captures at the same width. Blur just the text for a moment. Can you still see two distinct pairs below the chart?
+3. Restore the text. Can you spot **+24%** and verify it against **May $3,250** and **Jun $4,030**? Repeat at a narrow width. Watch for a month wrapping away from its amount.
+
 ## Reuse a control
 
 For example, copy `app/uiux/gallery/`, `app/uiux/uiux.css`, `app/base.css` and the relevant artwork under `public/uiux/` into a Next.js project. The base stylesheet supplies the theme tokens and global resets. Adapt those rules to your app as needed.
