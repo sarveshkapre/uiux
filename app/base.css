@@ -1,0 +1,32 @@
+@font-face {
+  font-family: Inter;
+  src: url('/fonts/inter-latin.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  color-scheme: light;
+  --bg: light-dark(#f4f6f6,#101113);
+  --ink: light-dark(#1a1c20,#f4f5f7);
+  --muted: light-dark(#626873,#a1a7b0);
+  --body: light-dark(#41454d,#c9cdd4);
+  --line: light-dark(#e3e5e8,#2b2e34);
+  --surface: light-dark(#e8ebee,#21242a);
+  --link-blue: light-dark(#305ba0,#a1c1ff);
+  --sans: Inter, system-ui, sans-serif;
+  --metadata: .8125rem;
+  --text-small: .875rem;
+  --section-title: 1.5rem;
+  --reading-leading: 1.68;
+  --page-top: 26px;
+}
+:root[data-theme="dark"] { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); margin: 0; font: 400 .9375rem/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+button, input, select { color: inherit; font: inherit; }
+h1,h2,p { margin: 0; }
+h1 { font: 570 clamp(2rem, 4vw, 2.5rem)/1.12 var(--sans); letter-spacing: -.045em; }
+p { color: var(--body); }
+.shell { width: min(70rem, calc(100% - 2 * clamp(18px,4vw,48px))); margin: 0 auto 40px; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }

@@ -1,0 +1,128 @@
+.silk-stage {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--study-radius);
+  background: #d2c9c2 url(/uiux/silk-1.webp) center / cover;
+  width: 100%;
+  --dusk: 0;
+  --travel: 0;
+  --sun: 0;
+  --moon: 1;
+  --halo: 0;
+  --glint: 0;
+  --core: 1;
+  --ray: 1;
+  --rayLight: 0;
+  --reflection: 1;
+  --shadow: 0;
+  --crescent: 0;
+  --diskSize: 10.5;
+}
+[data-theme=dark] .silk-stage {
+  --dusk: 1;
+  --travel: 1;
+  --sun: 1;
+  --moon: 0;
+  --core: 0;
+  --ray: 0;
+  --shadow: 10.75;
+  --crescent: 1;
+}
+.silk-stage::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url(/uiux/silk-0.webp) center / cover;
+  opacity: var(--dusk);
+}
+
+.ux .silk-switch {
+  position: relative;
+  width: 59%;
+  aspect-ratio: 334 / 144;
+  border-radius: 50cqw;
+  background: linear-gradient(160deg,#fff2,#ffffff08), #faefe721;
+  backdrop-filter: blur(1.8cqw) saturate(.86);
+  box-shadow: inset 0 .28cqw .7cqw #33231842, inset 0 -.36cqw .6cqw #fff9, 0 .4cqw 1.2cqw #23180014;
+  background-color: color-mix(in srgb, #09080985 calc(var(--dusk) * 100%), #faefe721);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.silk-switch::before,.silk-lens::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: max(1px,.21cqw);
+  background: linear-gradient(150deg,#fffc 5%,white 16%,#fff1 46%,#fff6 75%,white 89%);
+  mask: linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+.silk-lens {
+  position: absolute;
+  top: 5.55%;
+  left: 2.6%;
+  width: 48%;
+  height: 88.9%;
+  border-radius: inherit;
+  overflow: hidden;
+  background: radial-gradient(ellipse, rgb(0 0 0 / calc(.54 * var(--halo))),transparent 70%), linear-gradient(150deg,#fff2,#fff0 60%,#fff2);
+  box-shadow: inset .45cqw .58cqw 1.2cqw color-mix(in srgb, #fff6 calc(100% * var(--dusk)), #301e1780),inset -.36cqw -.55cqw 1.1cqw #fff8,
+    0 .48cqw 1.4cqw #2814065e,0 0 .24cqw #321d1780;
+  transform: translateX(calc(var(--travel) * 97.5%));
+  transition: scale .18s;
+  display: grid;
+  place-items: center;
+}
+.silk-lens::before {
+  background: conic-gradient(from 30deg,#fff1,#fff6,#fff2,white 29%,#fff4 40%,#fff1 57%,white 80%,#fff1);
+  padding: .31cqw;
+}
+.silk-lens::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 40% 12% at 25% 5%,#fff9,transparent 75%),
+    radial-gradient(ellipse 63% 10% at 65% 98%,#fff8,transparent),
+    radial-gradient(ellipse 15% 6% at 69% 95%,white,transparent),linear-gradient(151deg,transparent 63%,#fff4 64%,#fff1 79%,transparent 80%);
+  filter: blur(.4cqw);
+  opacity: calc(var(--reflection) * (.6 + .4 * var(--dusk)));
+}
+.ux .silk-switch :is(.silk-sun, .silk-moon) {
+  position: absolute;
+  width: 10%;
+  height: auto;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  stroke: currentColor;
+  stroke-width: 2.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+.silk-sun { left: 26%; color: #fff8f1; opacity: var(--sun); }
+.silk-moon { left: 74%; color: #645952; opacity: var(--moon); }
+.ux .solar-disk { width: 40%; height: auto; overflow: visible; }
+.solar-rays { stroke-width: calc(3px - 1.4px * var(--rayLight)); }
+.solar-rays path { stroke-dasharray: calc(5px - 2px * var(--rayLight)) 6px; }
+.solar-body { r: calc(var(--diskSize) * 1px); }
+.lunar-cut { transform: translate(calc(var(--shadow) * 1px), calc(var(--shadow) * -1px)); }
+.silk-switch:active .silk-lens { scale: .975; }
+.silk-switch:focus-visible { outline: 3px solid currentColor; outline-offset: 6px; }
+.speed-control { margin: 24px 0; }
+.speed-control > span { display: block; font-size: var(--metadata); font-weight: 540; margin-bottom: 8px; }
+.speed-control .ux-switch { width: fit-content; }
+.speed-control button { min-width: 4.25rem; min-height: 36px; font-variant-numeric: tabular-nums; }
+@media (max-width: 600px) {
+  .ux .silk-switch { width: 72%; }
+  .speed-control { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 16px 0; }
+  .speed-control > span { margin: 0 auto 0 0; }
+  .speed-control button { min-width: 3.2rem; }
+}
+@media (prefers-reduced-motion: reduce) { .speed-control { display: none; } }
