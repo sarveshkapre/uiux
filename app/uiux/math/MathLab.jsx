@@ -1,7 +1,10 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { topics, topicForHash, switchSize, separation, typeSize, lensSpan, response, overshoot } from './model.js';
+import { Picture } from '../gallery/Parts';
+import { useSpring } from '../gallery/motion';
+import { destinations } from '../gallery/travel';
+import { topics, topicForHash, switchSize, separation, typeSize, lensSpan, response, overshoot, arcPoint, photoOffset } from './model.js';
 import './math.css';
 
 function Range({name, value, change, min, max, step=1, unit='', digits=0}) {
@@ -174,7 +177,88 @@ function Glass() {
   </Experiment>;
 }
 
-const scenes = { geometry: Geometry, spacing: Spacing, typography: Typography, springs: Springs, glass: Glass };
+function ArcPhotos({radius, angle, guides, selected, select}) {
+  const position = useSpring(selected, 'slide');
+  const drag = useRef(null);
+  const count = destinations.length;
+  const active = ((selected % count) + count) % count;
+  const points = [-2,-1,0,1,2].map(slot => arcPoint(slot, radius, angle));
+  function start(e) {
+    if (!e.isPrimary || e.button !== 0) return;
+    const photo = e.target.closest('[data-photo]');
+    drag.current = {x:e.clientX, y:e.clientY, photo:photo?.dataset.photo};
+    e.currentTarget.setPointerCapture(e.pointerId);
+  }
+  function finish(e) {
+    if (!e.isPrimary || !drag.current) return;
+    const {x,y,photo} = drag.current;
+    drag.current = null;
+    const dx = e.clientX - x;
+    if (Math.abs(e.clientY - y) > Math.max(10, Math.abs(dx))) return;
+    if (Math.abs(dx) >= 24) select(n => n - Math.sign(dx));
+    else if (photo != null) select(n => n + photoOffset(Number(photo), n, count));
+  }
+  function key(e) {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    e.preventDefault();
+    select(n => n + (e.key === 'ArrowLeft' ? -1 : 1));
+  }
+  return <div className="um-arc" role="group" aria-label="Photo carousel" onKeyDown={key}>
+    <div className="um-arc-plot" aria-hidden="true" onPointerDown={start} onPointerUp={finish}
+      onLostPointerCapture={()=>{drag.current=null}}>
+      {destinations.map((title,i) => {
+        const slot = photoOffset(i, position, count);
+        const distance = Math.abs(slot);
+        if (distance >= 3) return null;
+        const point = arcPoint(slot, radius, angle);
+        const scale = 1 + .25 * Math.max(0, 1-distance)**2;
+        return <span key={title} data-photo={i} className="um-arc-photo" style={{
+          left:point.x+'%', top:2*point.y+'%', zIndex:Math.round(100*(3-distance)),
+          transform:'translate(-50%,-50%) rotate('+point.angle+'deg) scale('+scale+')',
+          opacity:Math.min(1, 3-distance)
+        }}><Picture index={i}/></span>;
+      })}
+      {guides && <svg viewBox="0 0 100 50" className="um-arc-guides">
+        {points.map(({x,y},i)=><g key={i}>
+          <path d={'M'+x+' '+y+'V49'} strokeDasharray="1 1" className="um-arc-drop"/>
+          <circle cx={x} cy={y} r=".87" fill="white" stroke="#17222e"/>
+        </g>)}
+        {points.slice(1).map(({x},i)=><path key={i} d={'M'+points[i].x+' 48v2m0 -1H'+x+'m0 -1v2'}
+          stroke={i===0||i===3?'var(--um-warm)':'var(--um-blue)'}/>)}
+      </svg>}
+    </div>
+    <div className="um-arc-labels" aria-hidden="true">
+      {guides && [1,3].map(i=><span key={i} style={{left:(points[i].x+points[i+1].x)/2+'%'}}>
+        {(points[i+1].x-points[i].x).toFixed(1)}%
+      </span>)}
+    </div>
+    <div className="um-arc-nav">
+      <button onClick={()=>select(n=>n-1)} aria-label="Previous photo">Previous</button>
+      <div aria-live="polite" aria-atomic="true">{destinations[active]}<span>{active+1} / {count}</span></div>
+      <button onClick={()=>select(n=>n+1)} aria-label="Next photo">Next</button>
+    </div>
+  </div>;
+}
+
+function Arcs() {
+  const [radius, size] = useState(40);
+  const [angle, turn] = useState(30);
+  const [selected, select] = useState(3);
+  const [guides, show] = useState(true);
+  const first = arcPoint(1,radius,angle).x;
+  const second = arcPoint(2,radius,angle).x;
+  return <Experiment question="Why do the edges look crowded?"
+    view={<ArcPhotos {...{radius,angle,selected,select,guides}}/>}
+    equation={<><b>{(first-50).toFixed(1)}%</b> near the center, <b className="um-outer">{(second-first).toFixed(1)}%</b> at the edge</>}
+    note="Each photo turns by the same angle. The lines measure the horizontal distance between centers as a share of the frame width. Try a smaller radius."
+    reset={()=>{size(40);turn(30);select(3);show(true)}}>
+    <Range name="Radius" min={28} max={40} value={radius} change={size} unit="%"/>
+    <Range name="Angle per photo" min={18} max={34} value={angle} change={turn} unit="°"/>
+    <label className="um-measure"><input type="checkbox" checked={guides} onChange={e=>show(e.target.checked)}/>Show measurements</label>
+  </Experiment>;
+}
+
+const scenes = { geometry: Geometry, spacing: Spacing, typography: Typography, springs: Springs, glass: Glass, arcs: Arcs };
 
 export function SwitchExample() {
   return <div className="um um-embedded"><Geometry/></div>;

@@ -2,7 +2,7 @@
 
 [Try the gallery](https://sarveshkapre.com/uiux/) · [UI math](https://sarveshkapre.com/uiux/#math) · [Eclipse switch](https://sarveshkapre.com/uiux/#theme-toggle) · [Music player](https://sarveshkapre.com/uiux/#music-player)
 
-A collection of glass controls, a miniature phone, 21 interactive widgets, a reversible day-to-night switch, five math experiments and six studies of layout and spacing. Built with React, CSS, SVG, Canvas and Web Audio. The static demo runs entirely in the browser.
+A collection of glass controls, a miniature phone, 21 interactive widgets, a reversible day-to-night switch, six math experiments and six studies of layout and spacing. Built with React, CSS, SVG, Canvas and Web Audio. The static demo runs entirely in the browser.
 
 Choose **Replay** next to either collection to watch the controls in sequence. Set the speed to 1×, 0.5× or 0.25× to inspect the transitions. Interacting with a widget interrupts the sequence. The replay is silent. Press Play in the phone’s music player or on the audio note to hear a synthesized loop.
 
@@ -32,7 +32,7 @@ Open [localhost:3000](http://localhost:3000/). Run `npm run build` followed by `
 | [Studio](app/uiux/gallery/Studio.jsx) | Compare revenue, scrub a six-second melody, drag the mug dial, pause the timer and open the room. |
 | [Controls](app/uiux/gallery/Controls.jsx) | Change the date, move the sliders, toggle a heartbeat and replay an upload. |
 | [Play](app/uiux/gallery/Play.jsx) | Switch chart periods, advance a flight, format a text sample, inspect daily focus, shoot a three and make eye contact. |
-| [UI math](app/uiux/math/MathLab.jsx) | Vary the switch inset, compose padding, scale type, scrub a spring and move a lens. See the [calculations](app/uiux/math/model.js). |
+| [UI math](app/uiux/math/MathLab.jsx) | Vary the switch inset, compose padding, scale type, scrub a spring, move a lens and measure an arc. See the [calculations](app/uiux/math/model.js). |
 | [Theme](app/uiux/ThemeStudy.js) | Run the [eclipse](app/uiux/eclipse.js) at quarter speed. Tap again in mid-transition to reverse it. |
 | [Music](app/uiux/Studies.js) | Try safe areas, a resizable player, a 4 px grid, spacing scales, space tokens and a 24-column grid. |
 
@@ -52,9 +52,17 @@ Try it on the [Revenue widget](app/uiux/gallery/Studio.jsx). How much did revenu
 
 ## The mathematics behind UI/UX
 
-[Geometry](https://sarveshkapre.com/uiux/#math-geometry) · [Spacing](https://sarveshkapre.com/uiux/#math-spacing) · [Typography](https://sarveshkapre.com/uiux/#math-typography) · [Springs](https://sarveshkapre.com/uiux/#math-springs) · [Glass](https://sarveshkapre.com/uiux/#math-glass)
+[Geometry](https://sarveshkapre.com/uiux/#math-geometry) · [Spacing](https://sarveshkapre.com/uiux/#math-spacing) · [Typography](https://sarveshkapre.com/uiux/#math-typography) · [Springs](https://sarveshkapre.com/uiux/#math-springs) · [Glass](https://sarveshkapre.com/uiux/#math-glass) · [Arcs](https://sarveshkapre.com/uiux/#math-arcs)
 
 Try doubling the natural period of the spring with damping held fixed. The time to the first peak doubles and the overshoot stays the same. Use the timeline to inspect the motion even with reduced motion enabled. The lens uses a scaled crop and blur over the existing Alpine photo.
+
+### Measure a curved row
+
+The middle-left example in [the montage shared by @RealMarvelX](https://x.com/realmarvelx/status/2137077300671795460) turns photos around a fixed reading position. In [Arcs](https://sarveshkapre.com/uiux/#math-arcs), the angle sets both the tilt of a photo and its position. Each step covers the same distance around the circle. The horizontal spacing changes with every step.
+
+Try a radius of 40% and a turn of 30°. The first step spans 20% of the frame width. The second spans only 14.6%. Compare the measurements with the actual corners when the radius shrinks. Tap a photo, swipe, or focus **Next** and use the arrow keys. The buttons stay put even when the photos overlap.
+
+Keep the [spring](app/uiux/gallery/motion.js) moving through the last photo into the first. Only wrap the offset of each picture while it is invisible. Resetting the spring to zero at the end of the list would send every picture back across the stage.
 
 ### Measure the gap once
 

@@ -8,7 +8,7 @@ import './glass/glass.css';
 
 export const metadata = {
   title: 'UI/UX',
-  description: 'Explore glass controls, a miniature phone, 21 interactive widgets, a theme switch, six music player studies and five experiments in the mathematics of UI/UX. Find the React source on GitHub.',
+  description: 'Explore glass controls, a miniature phone, 21 interactive widgets, a theme switch, six music player studies and six experiments in the mathematics of UI/UX. Find the React source on GitHub.',
   alternates: { canonical: '/uiux/' }
 };
 

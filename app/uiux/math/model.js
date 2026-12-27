@@ -2,7 +2,7 @@ import { stepSpring } from '../gallery/physics.js';
 
 export const topics = {
   geometry: 'Geometry', spacing: 'Spacing', typography: 'Typography',
-  springs: 'Springs', glass: 'Glass'
+  springs: 'Springs', glass: 'Glass', arcs: 'Arcs'
 };
 
 export function topicForHash(hash) {
@@ -17,6 +17,23 @@ export function switchSize(inset) {
 export const separation = (padding, gutter) => padding * 2 + gutter;
 export const typeSize = (ratio, step) => 16 * ratio ** step;
 export const lensSpan = (diameter, zoom) => diameter / zoom;
+
+// Coordinates are percentages of the frame width on both axes.
+export function arcPoint(slot, radius, step) {
+  const angle = slot * step;
+  const radians = angle * Math.PI / 180;
+  return {
+    x: 50 + radius * Math.sin(radians),
+    y: 13 + radius * (1 - Math.cos(radians)),
+    angle
+  };
+}
+
+// Wrap the photos out of view, keeping the spring's position continuous.
+export function photoOffset(index, position, count) {
+  const delta = index - position;
+  return delta - count * Math.round(delta / count);
+}
 
 // Unit step, initially at rest. Period is the undamped period in milliseconds.
 export function response(ms, period, ratio) {
